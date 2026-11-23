@@ -1,17 +1,28 @@
 /* ─── Page Layout ───────────────────────────────────────────── */
 .card-container {
   width: 100%;
-  min-height: 100vh;
+  /* fill remaining viewport below navbar divider — avoids overflow scrollbar */
+  min-height: calc(100vh - 100px);
+  /* dynamic viewport: adjusts when mobile browser URL bar shows/hides */
+  min-height: calc(100dvh - 100px);
   padding: 4.5rem 2rem;
 
   /* grid keeps cards equal-width and wrapping on every screen */
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+  grid-template-columns: repeat(5, 1fr);
   justify-content: center;
   align-content: center;
   gap: 2rem;
 
   background: var(--bg);
+}
+
+/* short screens (phones / small laptops): shrink spacing so content fits */
+@media (max-height: 640px) {
+  .card-container {
+    padding: 2.5rem 1.5rem;
+    gap: 1rem;
+  }
 }
 
 /* ─── Card ─────────────────────────────────────────────────── */
@@ -28,7 +39,8 @@
   padding: 2.5rem 1.25rem 2rem;
 
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-medium),
+  transition:
+    transform var(--transition-medium),
     box-shadow var(--transition-medium);
 
   text-align: center;
@@ -60,7 +72,9 @@
 /* hover effect — lift + soft gold glow */
 .user-card:hover {
   transform: translateY(-8px);
-  box-shadow: var(--shadow-md), 0 0 24px rgba(196, 154, 42, 0.22);
+  box-shadow:
+    var(--shadow-md),
+    0 0 24px rgba(196, 154, 42, 0.22);
 }
 
 /* ─── Image ────────────────────────────────────────────────── */
@@ -75,7 +89,9 @@
   background: var(--nav-bg);
 
   /* double-ring look: surface gap + faint gold outer ring */
-  box-shadow: 0 0 0 5px var(--surface), 0 0 0 6px rgba(196, 154, 42, 0.45);
+  box-shadow:
+    0 0 0 5px var(--surface),
+    0 0 0 6px rgba(196, 154, 42, 0.45);
 
   margin-bottom: 1.4rem;
   transition: transform var(--transition-medium);
@@ -87,7 +103,7 @@
 
 /* ─── Name ─────────────────────────────────────────────────── */
 .user-name {
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: 0.02em;
